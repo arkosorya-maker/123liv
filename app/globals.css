@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kurd-red: #E8001D;
+  --color-kurd-bg: #080808;
+  --color-kurd-surface: #16161C;
+  --color-kurd-border: rgba(255, 255, 255, 0.07);
+  --color-kurd-text: #F0F0F0;
+  --color-kurd-muted: #888888;
+  --font-display: var(--font-outfit), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+}
+
+body {
+  background-color: var(--color-kurd-bg);
+  color: var(--color-kurd-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Noise overlay */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Grid background */
+.bg-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, transparent, black, transparent);
+}
+
+.glass-card {
+  background: var(--color-kurd-surface);
+  border: 1px solid var(--color-kurd-border);
+  backdrop-filter: blur(10px);
+}
+
+.glass-card:hover {
+  border-color: rgba(232, 0, 29, 0.5);
+  box-shadow: 0 0 30px rgba(232, 0, 29, 0.15);
+}
+
+.btn-primary {
+  background-color: var(--color-kurd-red);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(232, 0, 29, 0.4);
+  transform: translateY(-2px);
+}
